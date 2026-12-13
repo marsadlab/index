@@ -960,8 +960,8 @@
             </div>
             <div class="r-controls" data-astro-cid-gauq755v> <input type="text" id="search"
                     placeholder="Search resources by name, paper, or keyword" data-astro-cid-gauq755v> <span
-                    class="r-count" data-astro-cid-gauq755v><span id="num" data-astro-cid-gauq755v>82</span> of 82
-                    resources</span> </div>
+                    class="r-count" data-astro-cid-gauq755v><span id="num" data-astro-cid-gauq755v>78</span> of 78
+                    datasets</span> </div>
                             <details class="category" id="y2026" open data-astro-cid-gauq755v>
                     <summary data-astro-cid-gauq755v>2026 <span class="cat-count" data-astro-cid-gauq755v>36 resources</span></summary>
                     <ul class="r-list" data-astro-cid-gauq755v>
@@ -2620,7 +2620,7 @@ isbn=&quot;978-981-92-6913-6&quot;
         </div>
     </div>
     <script
-        type="module">const s = document.getElementById("search"), c = document.querySelectorAll(".r-item"), i = document.getElementById("num"); s.addEventListener("input", () => { const e = s.value.toLowerCase().trim(); let t = 0; c.forEach(n => { const o = !e || (Array.from(n.querySelectorAll(".r-name, .r-desc, .r-meta")).map(el => el.textContent ?? "").join(" ").toLowerCase()).includes(e); n.style.display = o ? "" : "none", o && t++ }), i.textContent = String(t) });</script>
+        type="module">const s = document.getElementById("search"), c = document.querySelectorAll(".r-item"), i = document.getElementById("num"); s.addEventListener("input", () => { const e = s.value.toLowerCase().trim(); let t = 0; c.forEach(n => { const o = !e || (Array.from(n.querySelectorAll(".r-name, .r-desc, .r-meta")).map(el => el.textContent ?? "").join(" ").toLowerCase()).includes(e); n.style.display = o ? "" : "none", o && !(n.querySelector(".r-id")?.textContent ?? "").startsWith("T") && t++ }), i.textContent = String(t) });</script>
     <footer data-astro-cid-37fxchfa>
         <div class="footer-inner" data-astro-cid-37fxchfa>
             <div data-astro-cid-37fxchfa>© 2026 MARSAD Lab · Northwestern University in Qatar</div>
