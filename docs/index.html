@@ -821,11 +821,11 @@
             </section> <!-- Numbers strip -->
             <div class="numbers-strip" data-astro-cid-j7pv25f6>
                 <div class="num-item" data-astro-cid-j7pv25f6>
-                    <div class="val" data-astro-cid-j7pv25f6>8</div>
+                    <div class="val" data-count="active" data-astro-cid-j7pv25f6>8</div>
                     <div class="lbl" data-astro-cid-j7pv25f6>Active grants</div>
                 </div>
                 <div class="num-item" data-astro-cid-j7pv25f6>
-                    <div class="val" data-astro-cid-j7pv25f6>11+</div>
+                    <div class="val" data-count="completed" data-astro-cid-j7pv25f6>11</div>
                     <div class="lbl" data-astro-cid-j7pv25f6>Completed grants</div>
                 </div>
                 <div class="num-item" data-astro-cid-j7pv25f6>
@@ -833,12 +833,12 @@
                     <div class="lbl" data-astro-cid-j7pv25f6>Total research funding</div>
                 </div>
                 <div class="num-item" data-astro-cid-j7pv25f6>
-                    <div class="val" data-astro-cid-j7pv25f6>137+</div>
+                    <div class="val" data-count="pubs" data-astro-cid-j7pv25f6>186</div>
                     <div class="lbl" data-astro-cid-j7pv25f6>Publications</div>
                 </div>
                 <div class="num-item" data-astro-cid-j7pv25f6>
-                    <div class="val" data-astro-cid-j7pv25f6>59+</div>
-                    <div class="lbl" data-astro-cid-j7pv25f6>Datasets &amp; resources</div>
+                    <div class="val" data-count="datasets" data-astro-cid-j7pv25f6>78</div>
+                    <div class="lbl" data-astro-cid-j7pv25f6>Datasets</div>
                 </div>
             </div> <!-- Featured Projects: past and currently funded grants -->
             <h2 class="block-title" data-astro-cid-j7pv25f6>Featured Projects</h2>
@@ -1029,6 +1029,22 @@
             setOpen(false);
         })();
     </script>
+
+<script>
+/* Numbers strip: counted live from the other pages, so it always matches them (13 Dec 2026). */
+(function () {
+  var set = function (k, n) { var el = document.querySelector('[data-count="' + k + '"]'); if (el && n > 0) el.textContent = String(n); };
+  var page = function (url) { return fetch(url, {cache: "no-cache"}).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); }); };
+  page("publications.html").then(function (d) { set("pubs", d.querySelectorAll(".pub-entry").length); }).catch(function () {});
+  page("resources.html").then(function (d) {
+    set("datasets", Array.prototype.filter.call(d.querySelectorAll(".r-item .r-id"), function (x) { return !/^T/.test(x.textContent.trim()); }).length);
+  }).catch(function () {});
+  page("grants.html").then(function (d) {
+    set("active", d.querySelectorAll(".grant .status-tag.active").length);
+    set("completed", d.querySelectorAll(".grant .status-tag.completed").length);
+  }).catch(function () {});
+})();
+</script>
 </body>
 
 </html>
